@@ -6,7 +6,7 @@ RDS_ENDPOINT=demo-cluster2.cluster-c6w5wziqkswf.ap-southeast-1.rds.amazonaws.com
 S3_BUCKET=crm-demo-bucket-189999
 DYNAMODB_TABLE=customers-18999
 EFS_ID=fs-0f54729218001c067
-AWS_REGION=ap-southeast-1
+AWS_REGION=ap-southeast-2
 DB_SECRET_NAME=rds-cred
 
 # Update system and install dependencies
@@ -24,8 +24,8 @@ chmod 755 /mnt/efs
 
 # Clone application
 cd /home/ec2-user
-git clone -b lab18-capstone https://github.com/vietaws/architecting.git
-cd architecting
+git clone -b lab18-capstone https://github.com/longdominh00-milo/longdmaws.git
+cd longdmaws
 
 # Create .env file
 cat > .env <<EOF
@@ -42,19 +42,19 @@ EOF
 
 # Install dependencies
 npm install
-chown -R ec2-user:ec2-user /home/ec2-user/architecting
+chown -R ec2-user:ec2-user /home/ec2-user/longdmaws
 
 # Create systemd service
 cat > /etc/systemd/system/crm-app.service <<'EOFS'
 [Unit]
-Description=CRM Application - AWS Architecting Capstone Project - Viet Tran
+Description=CRM Application - AWS Architecting Capstone Project - Long Do
 After=network.target
 
 [Service]
 Type=simple
 User=ec2-user
-WorkingDirectory=/home/ec2-user/architecting
-EnvironmentFile=/home/ec2-user/architecting/.env
+WorkingDirectory=/home/ec2-user/longdmaws
+EnvironmentFile=/home/ec2-user/longdmaws/.env
 ExecStart=/usr/bin/node server.js
 Restart=always
 RestartSec=10

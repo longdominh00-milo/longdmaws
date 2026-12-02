@@ -61,7 +61,7 @@ Complete CRM system with Products (RDS + S3) and Customers (DynamoDB + EFS).
 
 ```bash
 # Set environment variables
-export AWS_REGION=us-east-1
+export AWS_REGION=ap-southeast-2
 export S3_BUCKET=crm-demo-bucket
 export DYNAMODB_TABLE=customers
 export EFS_ID=fs-xxxxxxxxx
@@ -124,8 +124,8 @@ After=network.target
 [Service]
 Type=simple
 User=ec2-user
-WorkingDirectory=/home/ec2-user/architecting
-EnvironmentFile=/home/ec2-user/architecting/.env
+WorkingDirectory=/home/ec2-user/longdmaws
+EnvironmentFile=/home/ec2-user/longdmaws/.env
 ExecStart=/usr/bin/node server.js
 Restart=always
 RestartSec=10
